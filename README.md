@@ -1,5 +1,12 @@
 # 👁️ Vision AI Resume Screening Agent
 
+---
+
+### 🌐 **LIVE DEPLOYMENT**
+**This application is live and ready to use!** **[Click here to access the Vision AI Resume Screener on Streamlit Cloud](https://vision-ai-resume-screener-080426.streamlit.app/)** *(Anyone can use this public link by entering their own Gemini API key in the sidebar).*
+
+---
+
 An intelligent, bias-reduced Applicant Tracking System (ATS) that evaluates candidate resumes against job descriptions using Multimodal AI (Google Gemini Vision). 
 
 Unlike traditional ATS parsers that rely on fragile text extraction and fail on complex layouts or images, this agent "reads" resumes visually. It processes PDFs, screenshots, and image-based resumes to extract structured data, calculate an alignment score, and generate targeted interview questions.

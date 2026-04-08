@@ -9,9 +9,9 @@ from langchain_core.messages import HumanMessage
 os.environ["PYTHONUTF8"] = "1"
 os.environ["PYTHONIOENCODING"] = "utf-8"
 
-# ==========================================
-# 1. DEFINE THE DATA STRUCTURE (PYDANTIC)
-# ==========================================
+
+# DEFINE THE DATA STRUCTURE (PYDANTIC)
+
 class CandidateEvaluation(BaseModel):
     extracted_skills: list[str] = Field(description="List of technical and soft skills found in the resume.")
     years_experience: int = Field(description="Total estimated years of professional experience.")
@@ -19,9 +19,8 @@ class CandidateEvaluation(BaseModel):
     justification: str = Field(description="A 3-sentence explanation justifying the match score.")
     interview_questions: list[str] = Field(description="3 targeted interview questions tailored to the candidate's specific background and claims.")
 
-# ==========================================
-# 2. THE MULTIMODAL EXTRACTION LOGIC
-# ==========================================
+
+#THE MULTIMODAL EXTRACTION LOGIC
 def convert_file_to_base64_images(uploaded_file):
     """Takes a PDF or Image, and converts its pages into base64 encoded images for Gemini."""
     base64_images = []
@@ -55,7 +54,7 @@ def evaluate_candidate_vision(base64_images, job_description, api_key):
     llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash", temperature=0.1)
     structured_llm = llm.with_structured_output(CandidateEvaluation)
     
-    # 1. Define the text instructions
+    
     text_prompt = f"""
     You are an expert technical recruiter. Analyze the provided images of a candidate's resume against the job description below.
     Extract the text visually from the images. Focus strictly on skills, experience, and qualifications to minimize bias.
@@ -79,12 +78,12 @@ def evaluate_candidate_vision(base64_images, job_description, api_key):
     return structured_llm.invoke([message])
 
 
-# ==========================================
-# 3. MODERN STREAMLIT USER INTERFACE
-# ==========================================
+
+# STREAMLIT USER INTERFACE
+
 st.set_page_config(page_title="AI Resume Screener", page_icon="👁️", layout="wide", initial_sidebar_state="expanded")
 
-# Custom CSS for a cleaner look (hides Streamlit default header/footer)
+
 st.markdown("""
     <style>
         #MainMenu {visibility: hidden;}
@@ -104,7 +103,7 @@ with st.sidebar:
     st.markdown("---")
     st.caption("Powered by Google Gemini 2.5 Flash")
 
-# Create sleek tabs for workflow
+
 tab1, tab2 = st.tabs(["📤 Setup & Upload", "📊 Candidate Dashboard"])
 
 with tab1:
